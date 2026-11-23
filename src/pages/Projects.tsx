@@ -1,14 +1,15 @@
-"use client";
-
 import { useState } from "react";
+
 import { BracketChip } from "../components/BracketChip";
 import { FilterTabs } from "../components/FilterTabs";
 import { ProjectCard } from "../components/ProjectCard";
 import { projects } from "../lib/content";
+import { usePageTitle } from "../lib/usePageTitle";
 
 const filterTabs = ["Go", "C#", "Flutter", "C++17", "Next.js", "PostgreSQL"];
 
 export default function ProjectsPage() {
+  usePageTitle("Projects");
   const [active, setActive] = useState<string | null>(null);
 
   const filtered = active

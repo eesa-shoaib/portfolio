@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "react-router";
 
 type BracketChipProps = {
   children: string;
@@ -11,15 +11,16 @@ export function BracketChip({ children, href, className = "" }: BracketChipProps
   const classes = `bracket-chip ${className}`;
 
   if (href) {
-    const external = href.startsWith("http");
+    if (/^https?:\/\//.test(href)) {
+      return (
+        <a href={href} className={classes} target="_blank" rel="noreferrer">
+          {content}
+        </a>
+      );
+    }
 
     return (
-      <Link
-        href={href}
-        className={classes}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noreferrer" : undefined}
-      >
+      <Link to={href} className={classes}>
         {content}
       </Link>
     );

@@ -1,4 +1,3 @@
-import { ExternalLink } from "lucide-react";
 import { BezelPanel } from "./BezelPanel";
 import { Tag } from "./Tag";
 
