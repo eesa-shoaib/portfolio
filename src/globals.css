@@ -1,36 +1,37 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-mono: var(--font-martian), ui-monospace, monospace;
-  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-mono: "Martian Mono Variable", ui-monospace, monospace;
+  --font-sans: "Outfit Variable", system-ui, sans-serif;
 }
 
 @plugin "daisyui";
 
 @plugin "daisyui/theme" {
-  name: "pokota";
+  name: "tui-earth";
   default: true;
-  color-scheme: light;
-  --color-base-100: #E8DFC8;
-  --color-base-200: #D9CDAE;
-  --color-base-300: #C4B78F;
-  --color-base-content: #2B2318;
-  --color-primary: #C4501F;
-  --color-primary-content: #FFF3E8;
-  --color-secondary: #7A5C2E;
-  --color-secondary-content: #FFF6E0;
-  --color-accent: #4B7A3D;
-  --color-accent-content: #EAFCE0;
-  --color-neutral: #3B2F22;
-  --color-neutral-content: #EFE6D3;
-  --color-info: #3A6EA5;
-  --color-info-content: #FFFFFF;
-  --color-success: #3F7D3F;
-  --color-success-content: #FFFFFF;
-  --color-warning: #B8801F;
-  --color-warning-content: #FFFFFF;
-  --color-error: #A8342A;
-  --color-error-content: #FFFFFF;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(26% 0 0);
+  --color-base-200: oklch(29.3% 0 0);
+  --color-base-300: oklch(34.1% 0 0);
+  --color-base-content: oklch(80.9% 0.025 107);
+  --color-primary: oklch(63.2% 0.108 56);
+  --color-primary-content: oklch(26% 0 0);
+  --color-secondary: oklch(58.8% 0.078 118);
+  --color-secondary-content: oklch(80.9% 0.025 107);
+  --color-accent: oklch(73.8% 0.107 84);
+  --color-accent-content: oklch(26% 0 0);
+  --color-neutral: oklch(51% 0 0);
+  --color-neutral-content: oklch(80.9% 0.025 107);
+  --color-info: oklch(60.3% 0.105 51);
+  --color-info-content: oklch(26% 0 0);
+  --color-success: oklch(58.5% 0.077 144);
+  --color-success-content: oklch(26% 0 0);
+  --color-warning: oklch(73.8% 0.107 84);
+  --color-warning-content: oklch(26% 0 0);
+  --color-error: oklch(60% 0.19 27);
+  --color-error-content: oklch(97% 0.01 90);
 }
 
 html {
@@ -41,6 +42,7 @@ body {
   min-height: 100vh;
   background: var(--color-base-100);
   color: var(--color-base-content);
+  font-family: var(--font-sans);
 }
 
 a,
@@ -154,22 +156,4 @@ textarea {
   }
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
 
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--color-neutral) 25%,
-    rgba(239, 230, 211, 0.1) 50%,
-    var(--color-neutral) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s ease-in-out infinite;
-}

@@ -1,9 +1,10 @@
-// src/app/experience/page.tsx
 import { BracketChip } from "../components/BracketChip";
 import { TimelineEntry } from "../components/TimelineEntry";
 import { workExperience, education } from "../lib/content";
+import { usePageTitle } from "../lib/usePageTitle";
 
 export default function ExperiencePage() {
+  usePageTitle("Experience");
   return (
     <main className="mx-auto max-w-6xl px-5 pb-16 pt-8">
       <BracketChip>Experience</BracketChip>

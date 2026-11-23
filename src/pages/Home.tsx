@@ -1,9 +1,13 @@
-import Link from "next/link";
-import { BezelPanel } from "./components/BezelPanel";
-import { BracketChip } from "./components/BracketChip";
-import { summary } from "./lib/content";
+import { Link } from "react-router";
+
+import { BezelPanel } from "../components/BezelPanel";
+import { BracketChip } from "../components/BracketChip";
+import { summary } from "../lib/content";
+import { usePageTitle } from "../lib/usePageTitle";
 
 export default function Home() {
+  usePageTitle();
+
   return (
     <main>
       <section className="mx-auto grid min-h-[calc(100svh-96px)] max-w-6xl gap-8 px-5 pb-12 pt-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
@@ -14,11 +18,11 @@ export default function Home() {
           </h1>
           <p className="max-w-2xl text-lg leading-8 text-base-content">{summary}</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/projects" className="btn btn-primary bezel border-2 font-mono uppercase">
+            <Link to="/projects" className="btn btn-primary bezel border-2 font-mono uppercase">
               View projects
             </Link>
             <Link
-              href="/contact"
+              to="/contact"
               className="btn btn-outline bezel border-2 border-accent font-mono uppercase text-accent hover:bg-accent hover:text-accent-content"
             >
               Get in touch

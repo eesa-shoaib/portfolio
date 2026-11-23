@@ -2,8 +2,10 @@ import { BezelPanel } from "../components/BezelPanel";
 import { BracketChip } from "../components/BracketChip";
 import { TechnicalSkills } from "../components/TechnicalSkills";
 import { education, summary } from "../lib/content";
+import { usePageTitle } from "../lib/usePageTitle";
 
 export default function AboutPage() {
+  usePageTitle("About");
   const edu = education[0];
 
   return (

@@ -1,45 +1,102 @@
 # Eesa Shoaib — Portfolio
 
-A personal portfolio site built with **Next.js** and **daisyUI**, presenting my background, experience, and projects as Computer Science student and software engineer.
+A personal portfolio for Eesa Shoaib, presented as a piece of vintage hardware: bezel panels, scanlines, terminal readouts, and monospace type.
 
-Live sections: **Home**, **Experience**, **Projects**, **About**, **Contact**.
+Live sections: **Home**, **Projects**, **Experience**, **About**, **Contact**, plus a terminal-style 404.
 
 ---
 
-## Design Vision
+## Stack
 
-The site is built around a single idea: **what if a portfolio looked like a piece of vintage hardware, not a modern web app?**
+- **Vite 8** — dev server and build
+- **React 19** — UI
+- **React Router 8** — client-side routing (`createBrowserRouter`)
+- **Tailwind CSS 4** + **daisyUI 5** — styling, via `@tailwindcss/vite`
+- **TypeScript 7**
+- **Oxlint** — linting
+- **Lucide** — icons
+- **Fontsource** — self-hosted Martian Mono and Outfit
 
-Instead of the usual soft shadows, rounded cards, and gradient hero sections, this portfolio borrows its visual language from **old computer systems** — the beige plastic casings of machines like the IBM PC and Apple II, terminal readouts, boot screens, and system diagnostics panels. The goal was a site that feels *inhabited*, like it's running on something physical, rather than another templated dark-mode landing page.
+No framework, no server components, no meta-framework conventions. Pages are ordinary React components; routes are declared in one file.
 
-### Why this direction
+## Getting started
 
-A portfolio for a CS student working across backend systems, mobile apps, and low-level projects (a C++ platformer, a custom RAG pipeline, a WinForms desktop app) called for something that reflected that range — technical, a little nostalgic, unafraid of looking like *software* rather than a marketing site.
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
 
-## Theme: "Pokota"
+## Scripts
 
-The custom daisyUI theme sits deliberately **between light and dark mode** — warm, mid-toned beige and tan surfaces (`base-100` → `base-300`) instead of stark white or black. This mirrors the aged, warm-toned plastic of retro computer hardware, and keeps the site comfortable to read for long stretches without the harshness of a pure dark "hacker" theme.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Vite dev server with HMR |
+| `npm run build` | Typecheck (`tsc -b`) then build to `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run typecheck` | Typecheck only |
+| `npm run lint` | Oxlint |
 
-- **Primary** (burnt orange-red) — reads like a power/status LED; used for CTAs and active states.
-- **Secondary** (warm brown-gold) — supporting accent, echoes aged hardware trim.
-- **Accent** (muted forest green) — a nod to CRT phosphor glow, used sparingly for hover states and "active/online" indicators.
-- **Neutral** (dark brown) — grounds high-contrast panels like the skills readout and contact card.
+## Project structure
 
-Every color was chosen to hold strong, accessible contrast against the mid-toned base — nothing relies on low-opacity text to "feel" retro.
+```
+index.html              # HTML shell, <head> meta, #root
+src/
+  main.tsx              # mounts the router
+  router.tsx            # all routes, in one place
+  globals.css           # Tailwind import, daisyUI plugin + theme
+  components/
+    RootLayout.tsx      # Navbar + Outlet + Footer + scroll restoration
+    Navbar.tsx          # sticky nav, active states, mobile menu
+    Footer.tsx
+    BezelPanel.tsx      # cut-corner panel primitive
+    BracketChip.tsx     # [ label ] eyebrow
+    Tag.tsx
+    ProjectCard.tsx
+    TimelineEntry.tsx
+    TechnicalSkills.tsx
+    FilterTabs.tsx
+  pages/
+    Home.tsx            # /
+    Projects.tsx        # /projects
+    Experience.tsx      # /experience
+    About.tsx           # /about
+    Contact.tsx         # /contact
+    NotFound.tsx        # *
+  lib/
+    content.ts          # all site content: summary, skills, work, education, projects
+    usePageTitle.ts     # per-route document.title
+public/
+  cv.pdf
+  favicon.ico
+  _redirects            # SPA fallback for Netlify / Cloudflare Pages
+```
 
-## Design Language
+Editing the site is mostly editing `src/lib/content.ts`. Adding a page means adding a component in `src/pages/` and one route object in `src/router.tsx`.
 
-- **Monospace type** throughout headings, labels, and system-style text — the single biggest signal of "terminal," used deliberately rather than everywhere, to keep hierarchy intact.
-- **Bezel panels** — custom `clip-path` shapes with cut corners, replacing rounded cards, mimicking an old CRT or device panel edge.
-- **Bracket labels**, used sparingly — reserved for page eyebrows and key system labels only, not every piece of text, so they stay meaningful.
-- **Scanline textures** on key surfaces (navbar, panels) for subtle CRT-adjacent texture without overwhelming legibility.
-- **Terminal-style components** — a numbered experience timeline with "active" status indicators, a "compose.msg" styled contact form with window chrome, and a boot-profile style hero panel.
+## Theme
 
-## Tech Stack
+The daisyUI theme is `tui-earth`, defined inline in `src/globals.css` via `@plugin "daisyui/theme"` and activated with `data-theme="tui-earth"` on `<html>` in `index.html`.
 
-- **Next.js** (App Router, TypeScript)
-- **daisyUI** + Tailwind CSS, custom `pokota` theme
-- **Lucide** icons
+- **Primary** — burnt orange, used for CTAs and active states
+- **Secondary** — olive green
+- **Accent** — warm gold, used for "active/online" indicators
+- **Neutral** — grey, used for high-contrast panels
+
+## Notes on behaviour
+
+- **Client-side routing only.** All routes are served from one `index.html`. Deep links need a SPA fallback (see below).
+- **Contact form** opens the visitor's mail client via `mailto:`. There is no backend.
+- **Titles** are set per route by `usePageTitle`; the static `<title>` in `index.html` covers the pre-hydration paint.
+- **Scrolling** is restored on navigation by React Router's `<ScrollRestoration />`.
+
+## Deployment
+
+`npm run build` produces a static `dist/` directory.
+
+- **Netlify / Cloudflare Pages** — works as-is; `public/_redirects` rewrites unknown paths to `index.html`.
+- **Vercel** — add a rewrite of `/(.*)` to `/index.html`.
+- **GitHub Pages** — copy `dist/index.html` to `dist/404.html` after building, or use a HashRouter.
+- **Any static host** — configure the 404/fallback to serve `index.html`.
 
 ---
 

@@ -1,23 +1,24 @@
-"use client";
+import { Link, useLocation } from "react-router";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { BracketChip } from "./components/BracketChip";
+import { BracketChip } from "../components/BracketChip";
+import { usePageTitle } from "../lib/usePageTitle";
 
 const suggestions = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects" },
-  { label: "Experience", href: "/experience" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", to: "/" },
+  { label: "Projects", to: "/projects" },
+  { label: "Experience", to: "/experience" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ];
 
 export default function NotFound() {
-  const pathname = usePathname();
+  usePageTitle("404");
+  const { pathname } = useLocation();
 
   return (
     <main className="mx-auto flex min-h-[calc(100svh-96px)] max-w-6xl flex-col items-center justify-center px-5 pb-16 pt-8 text-center">
       <BracketChip>404</BracketChip>
+      <h1 className="sr-only">Page not found</h1>
 
       <div className="bezel scanline border-2 border-primary bg-base-300 mt-6 w-full max-w-lg p-6 text-left md:p-8">
         <p className="font-mono text-xs font-bold uppercase tracking-widest text-accent">
@@ -39,7 +40,7 @@ export default function NotFound() {
         </div>
         <div className="mt-8 border-t border-neutral-content/15 pt-5">
           <Link
-            href="/"
+            to="/"
             className="group inline-flex items-center gap-2 font-mono text-sm font-bold uppercase text-accent transition-colors hover:text-accent-content"
           >
             <span className="text-primary">&gt;</span>
@@ -56,8 +57,8 @@ export default function NotFound() {
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           {suggestions.map((s) => (
             <Link
-              key={s.href}
-              href={s.href}
+              key={s.to}
+              to={s.to}
               className="bezel-sm border border-neutral/30 px-4 py-2 font-mono text-xs font-bold uppercase text-base-content/70 transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
             >
               {s.label}

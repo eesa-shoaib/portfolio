@@ -1,9 +1,9 @@
-"use client";
-
 import { useState, type FormEvent } from "react";
+
 import { ExternalLink, Mail, MapPin, Send } from "lucide-react";
 import { BezelPanel } from "../components/BezelPanel";
 import { BracketChip } from "../components/BracketChip";
+import { usePageTitle } from "../lib/usePageTitle";
 
 const contactLinks = [
   { icon: MapPin, label: "Location", value: "Lahore, Pakistan", href: null },
@@ -13,6 +13,7 @@ const contactLinks = [
 ];
 
 export default function ContactPage() {
+  usePageTitle("Contact");
   const [sent, setSent] = useState(false);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
