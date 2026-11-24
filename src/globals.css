@@ -3,6 +3,8 @@
 @theme inline {
   --font-mono: "Martian Mono Variable", ui-monospace, monospace;
   --font-sans: "Outfit Variable", system-ui, sans-serif;
+  /* The daisyUI error token is too dark for small text on base-200. */
+  --color-danger: oklch(72% 0.16 27);
 }
 
 @plugin "daisyui";
@@ -34,6 +36,16 @@
   --color-error-content: oklch(97% 0.01 90);
 }
 
+:root {
+  --row-height: 36px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --row-height: 44px;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -43,117 +55,64 @@ body {
   background: var(--color-base-100);
   color: var(--color-base-content);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-a,
-button,
-input,
-textarea {
-  border-radius: 0;
+::selection {
+  background: var(--color-base-300);
+  color: var(--color-base-content);
 }
 
-.bezel {
-  clip-path: polygon(
-    12px 0,
-    100% 0,
-    100% calc(100% - 12px),
-    calc(100% - 12px) 100%,
-    0 100%,
-    0 12px
-  );
+/* A single, consistent focus ring. Never removed. */
+:where(a, button, [tabindex], summary, input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
-.bezel-sm {
-  clip-path: polygon(
-    6px 0,
-    100% 0,
-    100% calc(100% - 6px),
-    calc(100% - 6px) 100%,
-    0 100%,
-    0 6px
-  );
-}
-
-.scanline {
-  position: relative;
-  overflow: hidden;
-}
-
-.scanline::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.15;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgba(18, 25, 42, 0.9) 0,
-    rgba(18, 25, 42, 0.9) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-}
-
-.status-dot,
-.cursor-block {
-  animation: terminal-blink 1s steps(2, start) infinite;
-}
-
-.terminal-screen {
-  color: var(--color-neutral-content);
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgba(143, 179, 0, 0.14) 0,
-      rgba(143, 179, 0, 0.14) 1px,
-      transparent 1px,
-      transparent 5px
-    ),
-    var(--color-neutral);
-  border: 2px solid var(--color-primary);
-  clip-path: polygon(
-    12px 0,
-    100% 0,
-    100% calc(100% - 12px),
-    calc(100% - 12px) 100%,
-    0 100%,
-    0 12px
-  );
-}
-
-.bracket-chip {
+/* Key cap */
+.kbd {
   display: inline-flex;
-  max-width: 100%;
+  min-width: 1.25rem;
   align-items: center;
-  padding: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-  overflow-wrap: anywhere;
+  justify-content: center;
+  border: 1px solid var(--color-base-300);
+  padding: 0 0.25rem;
+  font-size: 0.6875rem;
+  line-height: 1.15rem;
 }
 
-.timeline-rail {
-  position: relative;
-  border-left: 3px solid var(--color-primary);
+/* Show keyboard hints only where a keyboard is likely. */
+.shortcut-hints {
+  display: none;
 }
 
-.list-square {
-  list-style-type: square;
+@media (hover: hover) and (pointer: fine) {
+  .shortcut-hints {
+    display: flex;
+  }
 }
 
-@keyframes terminal-blink {
+@keyframes status-pulse {
   0%,
-  45% {
+  100% {
     opacity: 1;
   }
-  46%,
-  100% {
-    opacity: 0.25;
+  50% {
+    opacity: 0.4;
   }
 }
 
+.status-pulse {
+  animation: status-pulse 2s ease-in-out infinite;
+}
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .status-pulse {
+    animation: none;
+  }
+}
