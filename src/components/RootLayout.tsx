@@ -1,14 +1,13 @@
 import { Outlet, ScrollRestoration } from "react-router";
 
-import { Footer } from "./Footer";
-import Navbar from "./Navbar";
+import { AppShell } from "./shell/AppShell";
 
 export function RootLayout() {
   return (
     <>
-      <Navbar />
-      <Outlet />
-      <Footer />
+      <AppShell>
+        <Outlet />
+      </AppShell>
       <ScrollRestoration />
     </>
   );
