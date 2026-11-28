@@ -1,42 +1,49 @@
-import { BezelPanel } from "../components/BezelPanel";
-import { BracketChip } from "../components/BracketChip";
-import { TechnicalSkills } from "../components/TechnicalSkills";
-import { education, summary } from "../lib/content";
-import { usePageTitle } from "../lib/usePageTitle";
+import { Pane } from "../components/ui/Pane";
+import { education, profile, techByGroup, techGroups } from "../lib/content";
+import { formatRange } from "../lib/format";
 
 export default function AboutPage() {
-  usePageTitle("About");
-  const edu = education[0];
+  const school = education[0];
 
   return (
-    <main className="mx-auto max-w-6xl px-5 pb-16 pt-8">
-      <BracketChip>About</BracketChip>
-      <h1 className="mt-3 font-mono text-4xl font-black uppercase text-base-content md:text-6xl">
-        About
-      </h1>
-      <div className="mt-8 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-        <BezelPanel className="bg-base-200 p-5 border-neutral/30 md:p-7">
-          <h2 className="font-mono text-2xl font-bold uppercase text-base-content">
-            Eesa Shoaib
-          </h2>
-          <p className="mt-5 text-lg leading-8 text-base-content">{summary}</p>
-          {edu && (
-            <div className="mt-8 border-t-2 border-neutral/30 pt-5">
-              <BracketChip>Education</BracketChip>
-              <h3 className="mt-3 font-mono text-xl font-bold uppercase text-base-content">
-                {edu.eyebrow}
-              </h3>
-              <p className="mt-2 font-mono text-sm font-semibold uppercase tracking-wide text-base-content/75">
-                {edu.title}
-              </p>
-              <p className="mt-2 font-mono text-sm font-semibold uppercase tracking-wide text-base-content/75">
-                {edu.date}
-              </p>
+    <div className="space-y-6">
+      <h1 className="font-mono text-2xl font-bold uppercase">About</h1>
+
+      <p className="max-w-[68ch] leading-relaxed">{profile.summary}</p>
+
+      <Pane title="Skills">
+        <dl className="space-y-4">
+          {techGroups.map((group) => (
+            <div key={group.key} className="grid gap-1 md:grid-cols-[10rem_1fr] md:gap-4">
+              <dt className="font-mono text-xs uppercase tracking-wide text-base-content/80">
+                {group.label}
+              </dt>
+              <dd className="flex flex-wrap gap-x-3 gap-y-1">
+                {techByGroup(group.key).map((item) => (
+                  <span
+                    key={item.name}
+                    className={item.primary ? "font-semibold" : "text-base-content/80"}
+                  >
+                    {item.name}
+                  </span>
+                ))}
+              </dd>
             </div>
-          )}
-        </BezelPanel>
-        <TechnicalSkills />
-      </div>
-    </main>
+          ))}
+        </dl>
+      </Pane>
+
+      {school ? (
+        <Pane title="Education">
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-semibold">{school.title}</span>
+            <span>{school.org}</span>
+            <span className="font-mono text-xs text-base-content/80">
+              {formatRange(school.start, school.end)}
+            </span>
+          </p>
+        </Pane>
+      ) : null}
+    </div>
   );
 }

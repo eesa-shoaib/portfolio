@@ -1,62 +1,98 @@
+import { ArrowRight, Download } from "lucide-react";
 import { Link } from "react-router";
 
-import { BezelPanel } from "../components/BezelPanel";
-import { BracketChip } from "../components/BracketChip";
-import { summary } from "../lib/content";
-import { usePageTitle } from "../lib/usePageTitle";
+import { Tag } from "../components/ui/Tag";
+import { contactLinks, featuredProjects, profile } from "../lib/content";
+import { personJsonLd } from "../lib/seo";
 
-export default function Home() {
-  usePageTitle();
+const homeLinks: { id: string; label: string; href: string }[] = [
+  ...contactLinks.flatMap((link) =>
+    link.href ? [{ id: link.id, label: link.label, href: link.href }] : [],
+  ),
+  { id: "cv", label: "CV", href: profile.cv },
+];
 
+export default function HomePage() {
   return (
-    <main>
-      <section className="mx-auto grid min-h-[calc(100svh-96px)] max-w-6xl gap-8 px-5 pb-12 pt-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div className="space-y-6">
-          <BracketChip>Portfolio</BracketChip>
-          <h1 className="font-mono text-5xl font-black uppercase leading-none text-base-content sm:text-6xl lg:text-7xl">
-            Eesa Shoaib<span className="cursor-block ml-2 inline-block h-10 w-5 bg-primary align-baseline sm:h-12" />
-          </h1>
-          <p className="max-w-2xl text-lg leading-8 text-base-content">{summary}</p>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/projects" className="btn btn-primary bezel border-2 font-mono uppercase">
-              View projects
-            </Link>
-            <Link
-              to="/contact"
-              className="btn btn-outline bezel border-2 border-accent font-mono uppercase text-accent hover:bg-accent hover:text-accent-content"
-            >
-              Get in touch
-            </Link>
-          </div>
-        </div>
+    <div className="space-y-8">
+      <script
+        type="application/ld+json"
+        // Static, build-time data.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
+      />
 
-        <BezelPanel className="bg-base-200 p-5 border-neutral/30">
-          <div className="terminal-screen min-h-[360px] p-5">
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-accent">
-              boot.profile
-            </p>
-            <div className="mt-8 space-y-4 font-mono text-base font-semibold uppercase">
-              <div className="flex gap-4">
-                <span className="shrink-0 text-neutral-content/50">name:</span>
-                <span className="text-neutral-content">Eesa Shoaib</span>
-              </div>
-              <div className="flex gap-4">
-                <span className="shrink-0 text-neutral-content/50">role:</span>
-                <span className="text-neutral-content">Computer Science student</span>
-              </div>
-              <div className="flex gap-4">
-                <span className="shrink-0 text-neutral-content/50">core:</span>
-                <span className="text-neutral-content">Go / Flutter / NestJS / Node.js</span>
-              </div>
-              <div className="flex gap-4">
-                <span className="shrink-0 text-neutral-content/50">data:</span>
-                <span className="text-neutral-content">PostgreSQL / MySQL / T-SQL / Supabase</span>
-              </div>
-            </div>
-          </div>
-        </BezelPanel>
+      <section>
+        <h1 className="font-mono text-2xl font-bold uppercase">{profile.name}</h1>
+        <p className="mt-1 font-mono text-sm uppercase tracking-wide text-base-content/80">
+          {profile.role} · {profile.location}
+        </p>
+        <p className="mt-4 max-w-[68ch] leading-relaxed">{profile.summary}</p>
       </section>
 
-    </main>
+      <section aria-labelledby="featured-title">
+        <h2
+          id="featured-title"
+          className="font-mono text-sm font-bold uppercase tracking-wide"
+        >
+          Featured projects
+        </h2>
+        <ul className="mt-3 border border-base-300 bg-base-200">
+          {featuredProjects.map((project) => (
+            <li key={project.slug} className="border-b border-base-300">
+              <Link
+                to={`/projects/${project.slug}`}
+                className="block px-4 py-3 hover:bg-base-300/40"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-mono font-bold">{project.name}</span>
+                  <span className="font-mono text-xs uppercase tracking-wide text-base-content/80">
+                    {project.kind}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm">{project.summary}</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {project.stack.map((name) => (
+                    <Tag key={name}>{name}</Tag>
+                  ))}
+                </div>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              to="/projects"
+              className="flex items-center justify-between px-4 py-2 font-mono text-xs uppercase tracking-wide hover:bg-base-300/40 hover:text-accent"
+            >
+              All projects
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="links-title">
+        <h2 id="links-title" className="font-mono text-sm font-bold uppercase tracking-wide">
+          Links
+        </h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {homeLinks.map((link) => {
+            const external = link.href.startsWith("http");
+            return (
+              <li key={link.id}>
+                <a
+                  href={link.href}
+                  {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+                  {...(link.id === "cv" ? { download: true } : {})}
+                  className="flex items-center gap-1.5 border border-base-300 px-3 py-1.5 font-mono text-xs uppercase tracking-wide hover:border-accent hover:text-accent"
+                >
+                  {link.label}
+                  {link.id === "cv" ? <Download className="h-3.5 w-3.5" aria-hidden="true" /> : null}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
   );
 }
