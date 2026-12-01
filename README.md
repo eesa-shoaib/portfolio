@@ -1,8 +1,8 @@
 # Eesa Shoaib — Portfolio
 
-A personal portfolio for Eesa Shoaib, presented as a piece of vintage hardware: bezel panels, scanlines, terminal readouts, and monospace type.
+A personal portfolio for Eesa Shoaib, presented as a quiet terminal-style layout: dense rows, plain panes, and monospace type. Every page is prerendered to static HTML; client JavaScript only covers the parts that need interaction.
 
-Live sections: **Home**, **Projects**, **Experience**, **About**, **Contact**, plus a terminal-style 404.
+Live sections: **Home**, **Projects**, **Experience**, **About**, **Contact**, plus a 404.
 
 ---
 
@@ -10,14 +10,15 @@ Live sections: **Home**, **Projects**, **Experience**, **About**, **Contact**, p
 
 - **Vite 8** — dev server and build
 - **React 19** — UI
-- **React Router 8** — client-side routing (`createBrowserRouter`)
+- **React Router 8** — routing, rendered both in the browser and at build time
 - **Tailwind CSS 4** + **daisyUI 5** — styling, via `@tailwindcss/vite`
 - **TypeScript 7**
 - **Oxlint** — linting
 - **Lucide** — icons
 - **Fontsource** — self-hosted Martian Mono and Outfit
+- **Sharp** — converts the generated Open Graph SVG to PNG
 
-No framework, no server components, no meta-framework conventions. Pages are ordinary React components; routes are declared in one file.
+No meta-framework. Pages are ordinary React components; routes are declared in one file. A small prerender step turns them into static HTML.
 
 ## Getting started
 
@@ -31,72 +32,120 @@ npm run dev        # http://localhost:5173
 | Command | What it does |
 |---|---|
 | `npm run dev` | Vite dev server with HMR |
-| `npm run build` | Typecheck (`tsc -b`) then build to `dist/` |
-| `npm run preview` | Serve the production build locally |
+| `npm run build` | Typecheck, build the client, build the SSR entry, then prerender every route |
+| `npm run build:client` | Client bundle only |
+| `npm run prerender` | Re-run the prerender step against an existing `dist/` |
+| `npm run preview` | Serve the production build locally (directory indexes are not resolved; use any static server) |
 | `npm run typecheck` | Typecheck only |
 | `npm run lint` | Oxlint |
+
+## Build pipeline
+
+`npm run build` runs four stages:
+
+1. `tsc -b` — typecheck.
+2. `vite build` — client bundle into `dist/`.
+3. `vite build --ssr src/entry-server.tsx --outDir dist-ssr` — server entry for rendering.
+4. `node scripts/prerender.mjs` — render every known route to `dist/<route>/index.html`, then write `404.html`, `sitemap.xml`, `robots.txt` and `og.png`.
+
+The client hydrates when `#root` already has markup, and mounts normally otherwise.
 
 ## Project structure
 
 ```
-index.html              # HTML shell, <head> meta, #root
+index.html                    # HTML shell, baseline <head>, #root
 src/
-  main.tsx              # mounts the router
-  router.tsx            # all routes, in one place
-  globals.css           # Tailwind import, daisyUI plugin + theme
+  main.tsx                    # hydrates or mounts the router
+  router.tsx                  # createBrowserRouter
+  routes.tsx                  # shared route tree (browser + prerender)
+  entry-server.tsx            # render(url) for the prerender step
+  globals.css                 # Tailwind import, daisyUI theme, tokens
   components/
-    RootLayout.tsx      # Navbar + Outlet + Footer + scroll restoration
-    Navbar.tsx          # sticky nav, active states, mobile menu
-    Footer.tsx
-    BezelPanel.tsx      # cut-corner panel primitive
-    BracketChip.tsx     # [ label ] eyebrow
-    Tag.tsx
-    ProjectCard.tsx
-    TimelineEntry.tsx
-    TechnicalSkills.tsx
-    FilterTabs.tsx
+    RootLayout.tsx            # AppShell + Outlet + scroll restoration
+    shell/                    # AppShell, Header, NavLinks, MobileMenu,
+                              #   Breadcrumb, KeyBar
+    shortcuts/                # registry, useHotkeys, ShortcutsDialog
+    ui/                       # Pane, Tag, StatusDot, DataRow, Disclosure
+    projects/                 # ProjectList, FilterChips, ProjectDetail
+    contact/                  # ContactForm
   pages/
-    Home.tsx            # /
-    Projects.tsx        # /projects
-    Experience.tsx      # /experience
-    About.tsx           # /about
-    Contact.tsx         # /contact
-    NotFound.tsx        # *
+    Home.tsx                  # /
+    ProjectsLayout.tsx        # /projects — persistent list + detail slot
+    Projects.tsx              # /projects — overview pane
+    ProjectDetailPage.tsx     # /projects/:slug
+    Experience.tsx            # /experience
+    About.tsx                 # /about
+    Contact.tsx               # /contact
+    NotFound.tsx              # *
   lib/
-    content.ts          # all site content: summary, skills, work, education, projects
-    usePageTitle.ts     # per-route document.title
+    content/                  # types, profile, tech, projects, roles, contact
+    format.ts                 # year-month date formatting
+    seo.ts                    # per-route metadata, JSON-LD, prerender paths
+    nav.ts                    # breadcrumbs derived from the URL
+    usePageMeta.ts            # keeps title/description in sync on navigation
+scripts/
+  prerender.mjs               # static HTML, 404, sitemap, robots, OG image
 public/
   cv.pdf
   favicon.ico
-  _redirects            # SPA fallback for Netlify / Cloudflare Pages
+  _redirects                  # static-host 404 fallback
 ```
 
-Editing the site is mostly editing `src/lib/content.ts`. Adding a page means adding a component in `src/pages/` and one route object in `src/router.tsx`.
+Editing the site is mostly editing `src/lib/content/`. Adding a page means adding a component in `src/pages/`, one route in `src/routes.tsx`, and one entry in `prerenderPaths()` in `src/lib/seo.ts`.
+
+## Content model
+
+Content is split by concern under `src/lib/content/` and re-exported from `index.ts`.
+
+- `projects.ts` — projects, featured list, neighbours, derived filter chips
+- `tech.ts` — one tech catalog feeding both About skills and project filters
+- `roles.ts` — work and education, newest first
+- `contact.ts` — the single source for contact links and JSON-LD
+- `profile.ts` — name, role, location, summary, CV path, optional availability line
+
+Dates are stored as `YYYY-MM` and formatted at render time. `end: null` means present.
+
+## Keyboard
+
+Shortcuts are a layer over the interface, never a requirement. The key bar and the shortcuts dialog read the same registry in `src/components/shortcuts/registry.ts`, so a hint is never shown for a key that does nothing on that route.
+
+| Key | Action |
+|---|---|
+| `Tab` / `Shift+Tab` | Move focus |
+| `Enter` | Follow the focused link |
+| `?` | Shortcuts dialog |
+| `j` / `k` | Move between project rows |
+| `/` | Focus the project filter |
+| `Esc` | Clear the filter / close the dialog |
+| `[` / `]` | Previous / next project |
+
+Shortcut hints are hidden on touch devices; rows grow from 36px to 44px on coarse pointers.
 
 ## Theme
 
-The daisyUI theme is `tui-earth`, defined inline in `src/globals.css` via `@plugin "daisyui/theme"` and activated with `data-theme="tui-earth"` on `<html>` in `index.html`.
+The daisyUI theme is `tui-earth`, defined in `src/globals.css` and activated with `data-theme="tui-earth"` on `<html>`.
 
-- **Primary** — burnt orange, used for CTAs and active states
-- **Secondary** — olive green
-- **Accent** — warm gold, used for "active/online" indicators
-- **Neutral** — grey, used for high-contrast panels
+- **Primary** — burnt orange, used for buttons and focus rings
+- **Secondary** — olive green, used for tag outlines
+- **Accent** — warm gold, used for links and active nav
+- **Danger** — a lighter red than the daisyUI error token, for form errors as text
+- **Muted text** — base-content at 80% opacity, which clears 4.5:1 on every surface
 
 ## Notes on behaviour
 
-- **Client-side routing only.** All routes are served from one `index.html`. Deep links need a SPA fallback (see below).
+- **Static HTML.** Every route is prerendered; hydration only takes over interactive pieces.
 - **Contact form** opens the visitor's mail client via `mailto:`. There is no backend.
-- **Titles** are set per route by `usePageTitle`; the static `<title>` in `index.html` covers the pre-hydration paint.
-- **Scrolling** is restored on navigation by React Router's `<ScrollRestoration />`.
+- **Metadata** is written per route at build time and updated on client navigation by `usePageMeta`.
+- **Canonical URLs** use `SITE_URL` in `src/lib/seo.ts`. Change it when the production domain is known.
 
 ## Deployment
 
-`npm run build` produces a static `dist/` directory.
+`npm run build` produces a static `dist/` directory with one `index.html` per route.
 
-- **Netlify / Cloudflare Pages** — works as-is; `public/_redirects` rewrites unknown paths to `index.html`.
-- **Vercel** — add a rewrite of `/(.*)` to `/index.html`.
-- **GitHub Pages** — copy `dist/index.html` to `dist/404.html` after building, or use a HashRouter.
-- **Any static host** — configure the 404/fallback to serve `index.html`.
+- **Netlify / Cloudflare Pages** — works as-is; `public/_redirects` serves `/404.html` with a 404 status for unknown paths.
+- **Vercel** — add a rewrite of unknown paths to `/404.html`.
+- **GitHub Pages** — serve `404.html` automatically; no SPA rewrite needed.
+- **Any static host** — serve the directory index for each route and the custom 404 page for misses.
 
 ---
 
