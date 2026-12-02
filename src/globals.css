@@ -44,6 +44,17 @@
   :root {
     --row-height: 44px;
   }
+
+  /* iOS Safari zooms the page when a focused field is under 16px. */
+  input,
+  textarea,
+  select {
+    font-size: 1rem !important;
+  }
+
+  .data-row {
+    line-height: 1.5;
+  }
 }
 
 html {
@@ -52,6 +63,7 @@ html {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--color-base-100);
   color: var(--color-base-content);
   font-family: var(--font-sans);
@@ -62,6 +74,11 @@ body {
 ::selection {
   background: var(--color-base-300);
   color: var(--color-base-content);
+}
+
+/* A closed dialog must stay out of the layout, whatever display utility it has. */
+dialog:not([open]) {
+  display: none;
 }
 
 /* A single, consistent focus ring. Never removed. */

@@ -11,6 +11,11 @@ export default function AboutPage() {
 
       <p className="max-w-[68ch] leading-relaxed">{profile.summary}</p>
 
+      <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-base-content/80">
+        <span aria-hidden="true" className="h-2 w-2 bg-success" />
+        {profile.location}
+      </p>
+
       <Pane title="Skills">
         <dl className="space-y-4">
           {techGroups.map((group) => (

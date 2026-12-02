@@ -15,7 +15,7 @@ export function KeyBar({ onShowHelp }: KeyBarProps) {
   );
 
   return (
-    <div className="sticky bottom-0 z-30 border-t border-base-300 bg-base-200">
+    <div className="sticky bottom-0 z-30 hidden border-t border-base-300 bg-base-200 md:block">
       <div className="mx-auto flex min-h-9 max-w-[80rem] flex-wrap items-center gap-x-4 gap-y-1 px-4 py-1.5 font-mono text-xs uppercase tracking-wide text-base-content/80">
         <div className="shortcut-hints items-center gap-4">
           {hints.map((hint) => (
@@ -29,7 +29,7 @@ export function KeyBar({ onShowHelp }: KeyBarProps) {
         <button
           type="button"
           onClick={onShowHelp}
-          className="flex items-center gap-1.5 hover:text-accent"
+          className="shortcut-hints items-center gap-1.5 hover:text-accent"
         >
           <kbd className="kbd">?</kbd> keys
         </button>
