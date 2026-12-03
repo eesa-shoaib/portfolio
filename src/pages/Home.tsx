@@ -41,7 +41,7 @@ export default function HomePage() {
             <li key={project.slug} className="border-b border-base-300">
               <Link
                 to={`/projects/${project.slug}`}
-                className="block px-4 py-3 hover:bg-base-300/40"
+                className="block px-4 py-3 hover:bg-base-300/40 active:bg-base-300"
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-mono font-bold">{project.name}</span>
@@ -61,7 +61,7 @@ export default function HomePage() {
           <li>
             <Link
               to="/projects"
-              className="flex items-center justify-between px-4 py-2 font-mono text-xs uppercase tracking-wide hover:bg-base-300/40 hover:text-accent"
+              className="flex min-h-[var(--row-height)] items-center justify-between px-4 py-2 font-mono text-xs uppercase tracking-wide hover:bg-base-300/40 hover:text-accent active:bg-base-300"
             >
               All projects
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -83,7 +83,7 @@ export default function HomePage() {
                   href={link.href}
                   {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
                   {...(link.id === "cv" ? { download: true } : {})}
-                  className="flex items-center gap-1.5 border border-base-300 px-3 py-1.5 font-mono text-xs uppercase tracking-wide hover:border-accent hover:text-accent"
+                  className="flex min-h-9 items-center gap-1.5 border border-base-300 px-3 py-1.5 font-mono text-xs uppercase tracking-wide hover:border-accent hover:text-accent active:bg-base-300"
                 >
                   {link.label}
                   {link.id === "cv" ? <Download className="h-3.5 w-3.5" aria-hidden="true" /> : null}
