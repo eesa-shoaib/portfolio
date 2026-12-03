@@ -89,7 +89,7 @@ export function ProjectList({ activeSlug }: ProjectListProps) {
           ref={inputRef}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="/ filter by name or tech"
+          placeholder="Filter by name or tech"
           className="w-full border border-base-300 bg-base-100 px-2 py-1 font-mono text-sm placeholder:text-base-content/70"
         />
       </label>
@@ -105,7 +105,7 @@ export function ProjectList({ activeSlug }: ProjectListProps) {
                 to={`/projects/${project.slug}`}
                 data-project-row
                 aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-[var(--row-height)] items-center gap-2 border-b border-base-300 px-4 py-2 font-mono text-sm last:border-b-0 hover:bg-base-300/40 ${
+                className={`flex min-h-[var(--row-height)] items-center gap-2 border-b border-base-300 px-4 py-2 font-mono text-sm last:border-b-0 hover:bg-base-300/40 active:bg-base-300 ${
                   isActive ? "bg-base-300 text-accent" : ""
                 }`}
               >

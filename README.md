@@ -121,6 +121,15 @@ Shortcuts are a layer over the interface, never a requirement. The key bar and t
 
 Shortcut hints are hidden on touch devices; rows grow from 36px to 44px on coarse pointers.
 
+## Small screens
+
+- The key bar is desktop-only. Location and availability move into the menu sheet and the About page, so touch users never see a shortcut they cannot use.
+- The menu is a full-screen native `<dialog>`: 44px rows, a `>` marker on the current page, focus trapped, Esc and backdrop close.
+- Form and filter fields are 16px on coarse pointers, which stops iOS Safari zooming the page on focus.
+- A sticky `Back to projects` row sits at the top of each project; previous/next stack as full-width rows.
+- Client navigation moves focus to the new page heading so keyboard and screen-reader users do not stay on the old page.
+- Layouts reflow without horizontal scrolling down to 320px.
+
 ## Theme
 
 The daisyUI theme is `tui-earth`, defined in `src/globals.css` and activated with `data-theme="tui-earth"` on `<html>`.

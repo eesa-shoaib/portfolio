@@ -10,7 +10,7 @@ type DisclosureProps = {
 export function Disclosure({ summary, children }: DisclosureProps) {
   return (
     <details className="group border-b border-base-300 last:border-b-0">
-      <summary className="flex min-h-[var(--row-height)] cursor-pointer list-none items-center gap-4 px-4 py-2 hover:bg-base-300/40 [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-[var(--row-height)] cursor-pointer list-none items-center gap-4 px-4 py-2 hover:bg-base-300/40 active:bg-base-300 [&::-webkit-details-marker]:hidden">
         {summary}
         <ChevronDown
           aria-hidden="true"

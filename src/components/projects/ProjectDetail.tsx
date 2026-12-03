@@ -14,6 +14,14 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
   return (
     <Pane>
+      <Link
+        to="/projects"
+        className="sticky top-14 z-20 -mx-4 -mt-4 mb-4 flex min-h-[var(--row-height)] items-center gap-1.5 border-b border-base-300 bg-base-200 px-4 font-mono text-xs uppercase tracking-wide active:bg-base-300 md:hidden"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+        Back to projects
+      </Link>
+
       <h1 className="font-mono text-2xl font-bold uppercase">{project.name}</h1>
       <p className="mt-1 font-mono text-xs uppercase tracking-wide text-base-content/80">
         {project.kind}
@@ -56,40 +64,33 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         ) : null}
-        <Link
-          to="/projects"
-          className="flex items-center gap-1.5 px-1 py-1.5 font-mono text-xs uppercase tracking-wide text-base-content/80 hover:text-accent md:hidden"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Back to projects
-        </Link>
       </div>
 
       <nav
         aria-label="Project navigation"
-        className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-base-300 pt-3 font-mono text-xs uppercase tracking-wide"
+        className="mt-6 flex flex-col gap-2 border-t border-base-300 pt-3 font-mono text-xs uppercase tracking-wide sm:flex-row sm:items-center sm:justify-between"
       >
         {previous ? (
           <Link
             to={`/projects/${previous.slug}`}
-            className="flex items-center gap-1.5 text-base-content/80 hover:text-accent"
+            className="flex min-h-[var(--row-height)] w-full items-center gap-1.5 border border-base-300 px-3 text-base-content/80 hover:border-accent hover:text-accent active:bg-base-300 sm:min-h-0 sm:w-auto sm:border-0 sm:px-0"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             {previous.name}
           </Link>
         ) : (
-          <span />
+          <span className="hidden sm:block" />
         )}
         {next ? (
           <Link
             to={`/projects/${next.slug}`}
-            className="flex items-center gap-1.5 text-base-content/80 hover:text-accent"
+            className="flex min-h-[var(--row-height)] w-full items-center justify-between gap-1.5 border border-base-300 px-3 text-base-content/80 hover:border-accent hover:text-accent active:bg-base-300 sm:min-h-0 sm:w-auto sm:justify-start sm:border-0 sm:px-0"
           >
             {next.name}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         ) : (
-          <span />
+          <span className="hidden sm:block" />
         )}
       </nav>
     </Pane>
