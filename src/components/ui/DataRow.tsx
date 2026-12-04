@@ -9,7 +9,7 @@ type DataRowProps = {
 export function DataRow({ children, className = "" }: DataRowProps) {
   return (
     <div
-      className={`data-row flex min-h-[var(--row-height)] flex-wrap items-center gap-x-4 gap-y-1 border-b border-base-300 px-4 py-2 last:border-b-0 ${className}`}
+      className={`data-row flex min-h-[var(--row-height)] flex-wrap items-center gap-x-4 gap-y-1 border-b border-current/20 px-3 last:border-b-0 ${className}`}
     >
       {children}
     </div>

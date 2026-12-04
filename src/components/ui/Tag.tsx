@@ -3,11 +3,11 @@ type TagProps = {
   className?: string;
 };
 
-/** Outline tag. Text stays base-content; the border carries the accent. */
+/** A small ink-outlined label. Colour follows the window. */
 export function Tag({ children, className = "" }: TagProps) {
   return (
     <span
-      className={`inline-flex items-center border border-secondary/60 px-2 py-0.5 font-mono text-xs uppercase tracking-wide text-base-content ${className}`}
+      className={`inline-flex items-baseline border border-current/40 px-1 text-xs tracking-wide ${className}`}
     >
       {children}
     </span>

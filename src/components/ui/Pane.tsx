@@ -1,5 +1,9 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
 
+import { Titlebar } from "./Titlebar";
+
+export type PaneVariant = "document" | "list" | "split";
+
 type PaneProps<T extends ElementType = "div"> = {
   as?: T;
   title?: ReactNode;
@@ -7,34 +11,34 @@ type PaneProps<T extends ElementType = "div"> = {
   actions?: ReactNode;
   children: ReactNode;
   className?: string;
+  flush?: boolean;
+  variant?: PaneVariant;
 } & Omit<ComponentPropsWithoutRef<T>, "as" | "title" | "children" | "className">;
 
 /**
- * A plain bordered section. No radius, no clip-path.
- * The title lives in a real heading inside the bordered header row.
+ * A System 7 window. Title bar, double ink frame, paper face. Colour comes
+ * from the theme tokens so the chrome stays earth-toned on the dark desktop.
  */
 export function Pane<T extends ElementType = "div">({
   as,
   title,
-  titleAs: Heading = "h2",
+  titleAs,
   actions,
   children,
   className = "",
+  flush = false,
+  variant = "document",
   ...props
 }: PaneProps<T>) {
   const Component = as ?? "div";
+  const tone = variant === "document" ? "" : ` window-${variant}`;
 
   return (
-    <Component className={`border border-base-300 bg-base-200 ${className}`} {...props}>
-      {title ? (
-        <div className="flex min-h-9 items-center justify-between gap-3 border-b border-base-300 px-4 py-2">
-          <Heading className="font-mono text-sm font-bold uppercase tracking-wide">
-            {title}
-          </Heading>
-          {actions}
-        </div>
+    <Component className={`window${tone} ${className}`} {...props}>
+      {title || actions ? (
+        <Titlebar title={title} titleAs={titleAs ?? (title ? "h2" : undefined)} actions={actions} />
       ) : null}
-      <div className="p-4">{children}</div>
+      <div className={`window-body${flush ? " flush" : ""}`}>{children}</div>
     </Component>
   );
 }
