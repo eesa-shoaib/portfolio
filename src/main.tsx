@@ -1,5 +1,3 @@
-import "@fontsource-variable/martian-mono";
-import "@fontsource-variable/outfit";
 import "./globals.css";
 
 import { StrictMode } from "react";

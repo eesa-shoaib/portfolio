@@ -14,8 +14,7 @@ Live sections: **Home**, **Projects**, **Experience**, **About**, **Contact**, p
 - **Tailwind CSS 4** + **daisyUI 5** — styling, via `@tailwindcss/vite`
 - **TypeScript 7**
 - **Oxlint** — linting
-- **Lucide** — icons
-- **Fontsource** — self-hosted Martian Mono and Outfit
+- **ChiKareGo2** and **ChicagoFLF** — System 7 Chicago for chrome and body
 - **Sharp** — converts the generated Open Graph SVG to PNG
 
 No meta-framework. Pages are ordinary React components; routes are declared in one file. A small prerender step turns them into static HTML.
