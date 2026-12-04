@@ -1,45 +1,65 @@
 @import "tailwindcss";
 
+/* ChiKareGo2 (Chicago 12) for chrome and headings. ChicagoFLF is the same face, drawn for reading. */
+@font-face {
+  font-family: "ChiKareGo2";
+  src: url("./fonts/ChiKareGo2.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "ChicagoFLF";
+  src: url("./fonts/ChicagoFLF.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: block;
+}
+
 @theme inline {
-  --font-mono: "Martian Mono Variable", ui-monospace, monospace;
-  --font-sans: "Outfit Variable", system-ui, sans-serif;
-  /* The daisyUI error token is too dark for small text on base-200. */
-  --color-danger: oklch(72% 0.16 27);
+  --font-chicago: "ChiKareGo2", "ChicagoFLF", ui-sans-serif, sans-serif;
+  --font-sans: "ChicagoFLF", "ChiKareGo2", ui-sans-serif, sans-serif;
+  --font-mono: "ChicagoFLF", ui-monospace, monospace;
+  /* Deep ink-red so a warning reads on cream paper, not as a faint orange. */
+  --color-danger: oklch(42% 0.16 25);
+  --tracking-wide: 0.04em;
 }
 
 @plugin "daisyui";
 
 @plugin "daisyui/theme" {
-  name: "tui-earth";
+  name: "autumn_night";
   default: true;
   prefersdark: true;
   color-scheme: "dark";
-  --color-base-100: oklch(26% 0 0);
-  --color-base-200: oklch(29.3% 0 0);
-  --color-base-300: oklch(34.1% 0 0);
+  --color-base-100: oklch(15.4% 0 0);
+  --color-base-200: oklch(21.3% 0 0);
+  --color-base-300: oklch(26.9% 0 0);
   --color-base-content: oklch(80.9% 0.025 107);
   --color-primary: oklch(63.2% 0.108 56);
-  --color-primary-content: oklch(26% 0 0);
+  --color-primary-content: oklch(15.4% 0 0);
   --color-secondary: oklch(58.8% 0.078 118);
   --color-secondary-content: oklch(80.9% 0.025 107);
   --color-accent: oklch(73.8% 0.107 84);
-  --color-accent-content: oklch(26% 0 0);
+  --color-accent-content: oklch(15.4% 0 0);
   --color-neutral: oklch(51% 0 0);
   --color-neutral-content: oklch(80.9% 0.025 107);
   --color-info: oklch(60.3% 0.105 51);
-  --color-info-content: oklch(26% 0 0);
+  --color-info-content: oklch(15.4% 0 0);
   --color-success: oklch(58.5% 0.077 144);
-  --color-success-content: oklch(26% 0 0);
+  --color-success-content: oklch(15.4% 0 0);
   --color-warning: oklch(73.8% 0.107 84);
-  --color-warning-content: oklch(26% 0 0);
-  --color-error: oklch(60% 0.19 27);
-  --color-error-content: oklch(97% 0.01 90);
+  --color-warning-content: oklch(15.4% 0 0);
+  --color-error: oklch(57.2% 0.158 26);
+  --color-error-content: oklch(96% 0.01 90);
 }
 
 :root {
-  --row-height: 36px;
+  --row-height: 28px;
+  --ink: var(--color-base-100);
+  --paper: var(--color-base-content);
 }
-
 @media (pointer: coarse) {
   :root {
     --row-height: 44px;
@@ -58,21 +78,50 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  font-variant-ligatures: none;
+  scrollbar-gutter: stable;
 }
 
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  background: var(--color-base-100);
   color: var(--color-base-content);
   font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
   text-rendering: optimizeLegibility;
+  /* Dark desktop, 50% dither in theme greys — the ground the windows sit on. */
+  background-color: var(--color-base-100);
+  background-image: repeating-conic-gradient(
+    var(--color-base-100) 0% 25%,
+    var(--color-base-200) 0% 50%
+  );
+  background-size: 2px 2px;
+}
+
+/* Content column: centred, with desktop showing on both sides. */
+.shell {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    padding-inline: 3.5rem;
+  }
 }
 
 ::selection {
-  background: var(--color-base-300);
+  background: var(--color-base-100);
   color: var(--color-base-content);
 }
 
@@ -81,22 +130,455 @@ dialog:not([open]) {
   display: none;
 }
 
-/* A single, consistent focus ring. Never removed. */
-:where(a, button, [tabindex], summary, input, textarea, select):focus-visible {
+/* Inset focus frame. Never removed. tabindex=-1 is for programmatic
+   heading focus on navigation and must not flash an outline. */
+:where(a, button, summary, input, textarea, select):focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
-/* Key cap */
-.kbd {
-  display: inline-flex;
-  min-width: 1.25rem;
+:where([tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+:where(h1, h2, h3)[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Key cap: [k] with dim brackets, no box. Named away from daisyUI's .kbd. */
+.keycap {
+  display: inline;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-transform: none;
+}
+
+.keycap::before,
+.keycap::after {
+  color: color-mix(in oklab, currentColor 55%, transparent);
+}
+
+.keycap::before {
+  content: "[";
+}
+
+.keycap::after {
+  content: "]";
+}
+
+header,
+footer {
+  flex: none;
+}
+
+/* Menu bar titles: ink on paper. Stays unlayered so link colour cannot win. */
+a.menu-title,
+button.menu-title {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-chicago);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+header .shell {
+  min-height: 2rem;
+}
+
+footer .shell {
+  min-height: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  header .shell {
+    min-height: 1.75rem;
+  }
+
+  footer .shell {
+    min-height: 1.85rem;
+  }
+}
+
+footer a.menu-title,
+footer button.menu-title,
+footer .shortcut-hints {
+  font-size: 0.8125rem;
+}
+
+:is(h1, h2, h3) {
+  font-weight: 400;
+}
+
+.ascii {
+  display: inline-block;
+  flex: none;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 0.875em;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ascii-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ascii-list > li {
+  position: relative;
+  padding-left: 2.75rem;
+}
+
+.ascii-list > li::before {
+  content: "[+]";
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  width: max-content;
+  font-family: "Courier New", Courier, ui-monospace, monospace;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+a.menu-title[aria-current="page"] {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.menu-title:hover:not([aria-current="page"]),
+  button.menu-title:hover:not([aria-current="page"]) {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+}
+
+@layer components {
+
+/* System 7 window. Paper face, ink frame, striped title bar. */
+.window {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  box-shadow:
+    0 0 0 1px var(--paper),
+    0 0 0 2px var(--ink);
+  font-family: var(--font-sans);
+  overflow-wrap: break-word;
+}
+
+dialog.window {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: min(90vh, 40rem);
+  overflow: auto;
+}
+
+dialog.menu-sheet {
+  inset: 0.75rem 0.75rem auto;
+  margin: 0 auto;
+  width: calc(100% - 1.5rem);
+  max-width: 24rem;
+  max-height: min(85dvh, 28rem);
+}
+
+.titlebar {
+  position: relative;
+  display: flex;
+  height: 2.25rem;
+  flex: none;
+  align-items: center;
+  padding: 2px 3px;
+  border-bottom: 1px solid var(--ink);
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--ink) 50%, transparent 50%);
+  background-size: 100% 4px;
+  color: var(--ink);
+  font-family: var(--font-chicago);
+}
+
+.titlebar :is(h1, h2, h3) {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.titlebar-name {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  max-width: calc(100% - 4.5rem);
+  margin: 0;
+  overflow: hidden;
+  padding: 0 0.55rem;
+  background: var(--paper);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  transform: translateX(-50%);
+}
+
+.titlebar-actions {
+  z-index: 1;
+  margin-left: auto;
+  padding: 0 0.35rem;
+  background: var(--paper);
+  font-family: var(--font-chicago);
+  font-size: 0.75rem;
+}
+
+.close-box {
+  position: relative;
+  z-index: 2;
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.close-box:active {
+  background: var(--ink);
+}
+
+@media (pointer: coarse) {
+  .titlebar:has(.close-box) {
+    height: 2.75rem;
+  }
+
+  .close-box {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+.window-body {
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 0.75rem;
+}
+
+.window-body :is(h1, h2, h3) {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.window-body.flush {
+  padding: 0;
+}
+
+.window-body a {
+  color: inherit;
+}
+
+.window-body a:hover:not(.bevel) {
+  text-decoration: underline;
+}
+
+/* Finder list: left title, no stripes, search sits in the details bar. */
+.window-list .titlebar {
+  justify-content: flex-start;
+  background: var(--paper);
+  background-image: none;
+}
+
+.window-list .titlebar-name {
+  position: static;
+  left: auto;
+  max-width: none;
+  transform: none;
+  padding-left: 0.5rem;
+  background: transparent;
+  text-align: left;
+}
+
+.window-list .titlebar-actions {
+  background: transparent;
+}
+
+/* Title left, extra info (tenure) right. Stripes stay. */
+.window-split .titlebar {
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.window-split .titlebar-name {
+  position: static;
+  left: auto;
+  max-width: none;
+  min-width: 0;
+  flex: 1;
+  transform: none;
+  text-align: left;
+  padding-left: 0.5rem;
+}
+
+.window-split .titlebar-actions {
+  flex: none;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* Experience cards: wrap the title at word breaks instead of ellipsizing. */
+.window-wrap .titlebar {
+  height: auto;
+  min-height: 2.25rem;
+  justify-content: center;
+  padding-block: 0.35rem;
+}
+
+.window-wrap .titlebar-name {
+  position: static;
+  left: auto;
+  max-width: calc(100% - 1rem);
+  transform: none;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: unset;
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.15;
+}
+
+.details-bar {
+  border-bottom: 1px solid var(--ink);
+  background: color-mix(in oklab, var(--paper) 88%, var(--ink));
+  padding: 0.5rem 0.75rem;
+}
+
+/* Work sequence: numbered nodes on a vertical rail, windows to the right. */
+.career {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 1.85rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.career::before {
+  content: "";
+  position: absolute;
+  top: 0.85rem;
+  bottom: 0.85rem;
+  left: 0.5rem;
+  width: 1px;
+  background: var(--ink);
+}
+
+.career:has(> :only-child)::before {
+  content: none;
+}
+
+.career-item {
+  position: relative;
+}
+
+.career-index {
+  position: absolute;
+  left: -1.85rem;
+  top: 0.55rem;
+  z-index: 1;
+  display: flex;
+  width: 1.1rem;
+  height: 1.1rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--color-base-300);
-  padding: 0 0.25rem;
-  font-size: 0.6875rem;
-  line-height: 1.15rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-chicago);
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* Bevelled pill button. Default gets the extra ink ring. */
+.bevel {
+  display: inline-flex;
+  min-height: 1.35rem;
+  min-width: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.85rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.55rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-chicago);
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow:
+    inset 1px 1px 0 color-mix(in oklab, var(--paper) 70%, white),
+    inset -1px -1px 0 var(--ink);
+}
+
+.bevel-default {
+  box-shadow:
+    inset 1px 1px 0 color-mix(in oklab, var(--paper) 70%, white),
+    inset -1px -1px 0 var(--ink),
+    0 0 0 2px var(--paper),
+    0 0 0 3px var(--ink);
+}
+
+.bevel:active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (pointer: coarse) {
+  .bevel {
+    min-height: 2.75rem;
+  }
+}
+
+/* Inset field, paper on ink. */
+.field {
+  width: 100%;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  caret-color: var(--color-primary);
+  box-shadow: inset 1px 1px 0 color-mix(in oklab, var(--ink) 40%, transparent);
+}
+
+.field::placeholder {
+  color: color-mix(in oklab, var(--ink) 55%, var(--paper));
+}
+}
+
+/* Hover is a fine-pointer affordance and never beats selection. */
+@media (hover: hover) and (pointer: fine) {
+  .hover-row:hover:not([aria-current="page"]) {
+    background-color: color-mix(in oklab, currentColor 8%, transparent);
+  }
 }
 
 /* Show keyboard hints only where a keyboard is likely. */
@@ -110,26 +592,31 @@ dialog:not([open]) {
   }
 }
 
-@keyframes status-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.4;
+@media (max-width: 767px) {
+  .shortcut-hints {
+    display: none;
   }
 }
 
-.status-pulse {
-  animation: status-pulse 2s ease-in-out infinite;
+/* Square, quiet scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-base-300) var(--color-base-100);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
 
-  .status-pulse {
-    animation: none;
-  }
+::-webkit-scrollbar-track {
+  background: var(--color-base-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-base-300);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
 }
