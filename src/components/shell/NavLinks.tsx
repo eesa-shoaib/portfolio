@@ -1,16 +1,17 @@
 import { NavLink } from "react-router";
 
-import { navLinkClass, navLinks } from "./nav";
+import { navLinks } from "./nav";
 
+/** Menu titles. The inverted open title is the only marker. */
 export function NavLinks() {
   return (
-    <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+    <nav aria-label="Main" className="hidden items-stretch md:flex">
       {navLinks.map((link) => (
         <NavLink
           key={link.to}
           to={link.to}
           end={link.to === "/"}
-          className={({ isActive }) => navLinkClass(isActive)}
+          className="menu-title flex items-center px-3"
         >
           {link.label}
         </NavLink>

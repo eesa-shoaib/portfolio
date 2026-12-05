@@ -6,8 +6,8 @@ import { usePageMeta } from "../../lib/usePageMeta";
 import { ShortcutsDialog } from "../shortcuts/ShortcutsDialog";
 import { useHotkeys } from "../shortcuts/useHotkeys";
 import { Breadcrumb } from "./Breadcrumb";
+import { Footer } from "./Footer";
 import { Header } from "./Header";
-import { KeyBar } from "./KeyBar";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -34,23 +34,28 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:border focus:border-primary focus:bg-base-100 focus:px-3 focus:py-2 focus:font-mono focus:text-sm"
-      >
-        Skip to content
-      </a>
+    <div className="relative z-0 flex min-h-dvh flex-col">
+      <div className="relative z-10 flex min-h-dvh flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:border focus:border-primary focus:bg-base-100 focus:px-3 focus:py-2 focus:text-sm"
+        >
+          Skip to content
+        </a>
 
-      <Header />
-      <Breadcrumb items={crumbsFor(pathname)} />
+        <Header />
 
-      <main id="main" className="mx-auto w-full max-w-[80rem] flex-1 px-4 py-6">
-        {children}
-      </main>
+        <main
+          id="main"
+          className="shell flex flex-1 flex-col space-y-4 py-5 pb-20 md:space-y-6 md:py-8 md:pb-24"
+        >
+          <Breadcrumb items={crumbsFor(pathname)} />
+          {children}
+        </main>
 
-      <KeyBar onShowHelp={() => dialogRef.current?.showModal()} />
-      <ShortcutsDialog ref={dialogRef} />
+        <Footer onShowHelp={() => dialogRef.current?.showModal()} />
+        <ShortcutsDialog ref={dialogRef} />
+      </div>
     </div>
   );
 }
