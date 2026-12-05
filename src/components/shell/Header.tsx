@@ -1,32 +1,20 @@
-import { Download } from "lucide-react";
-import { Link } from "react-router";
-
-import { profile } from "../../lib/content";
+import { DownloadCv } from "./DownloadCv";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 
+/**
+ * Menu bar: paper strip, Chicago titles, ink. The current page inverts.
+ * CV is labelled so the download is obvious. Help lives in the footer.
+ */
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-base-300 bg-base-100/95 backdrop-blur">
-      <div className="relative mx-auto flex min-h-14 max-w-[80rem] items-center gap-4 px-4">
-        <Link
-          to="/"
-          className="shrink-0 font-mono text-sm font-bold uppercase tracking-wide hover:text-accent"
-        >
-          {profile.name}
-        </Link>
-
-        <NavLinks />
+    <header className="sticky top-0 z-40 border-b border-base-100 bg-base-content">
+      <div className="shell flex items-stretch">
         <MobileMenu />
-
-        <a
-          href={profile.cv}
-          download
-          className="ml-auto flex items-center gap-1.5 border border-base-300 px-2 py-1 font-mono text-xs font-bold uppercase tracking-wide hover:border-accent hover:text-accent"
-        >
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
-          CV
-        </a>
+        <NavLinks />
+        <div className="ml-auto flex items-stretch">
+          <DownloadCv className="menu-title flex items-center px-3" />
+        </div>
       </div>
     </header>
   );
