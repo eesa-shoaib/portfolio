@@ -1,6 +1,6 @@
 import type { ContactLink } from "./types";
 
-/** Single source for the Contact page, the Home links row, and the JSON-LD. */
+/** Single source for footer links and JSON-LD. */
 export const contactLinks: ContactLink[] = [
   { id: "location", label: "Location", value: "Lahore, Pakistan" },
   {

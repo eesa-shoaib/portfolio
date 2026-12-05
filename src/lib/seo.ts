@@ -56,12 +56,6 @@ export function routeMeta(pathname: string): Meta {
         title: pageTitle("About"),
         description: `About ${SITE_NAME}: background, skills, and education.`,
       };
-    case "/contact":
-      return {
-        path,
-        title: pageTitle("Contact"),
-        description: `Get in touch with ${SITE_NAME}.`,
-      };
     default:
       return { path, title: pageTitle("Not found"), description: "Page not found." };
   }
@@ -74,7 +68,6 @@ export function prerenderPaths(): Meta[] {
     ...projectSlugs().map((project) => routeMeta(`/projects/${project.slug}`)),
     routeMeta("/experience"),
     routeMeta("/about"),
-    routeMeta("/contact"),
   ];
 }
 

@@ -2,7 +2,7 @@
 
 A personal portfolio for Eesa Shoaib, presented as a quiet terminal-style layout: dense rows, plain panes, and monospace type. Every page is prerendered to static HTML; client JavaScript only covers the parts that need interaction.
 
-Live sections: **Home**, **Projects**, **Experience**, **About**, **Contact**, plus a 404.
+Live sections: **Home**, **Projects**, **Experience**, **About**, plus a 404.
 
 ---
 
