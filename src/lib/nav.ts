@@ -6,7 +6,6 @@ const labels: Record<string, string> = {
   projects: "Projects",
   experience: "Experience",
   about: "About",
-  contact: "Contact",
 };
 
 /** Breadcrumbs mirror the URL, so they never disagree with where you are. */
@@ -19,7 +18,8 @@ export function crumbsFor(pathname: string): Crumb[] {
     return [{ label: "Projects", to: "/projects" }, { label: projectName(segments[1]) }];
   }
 
-  const label = labels[segments[0]] ?? segments[0];
+  const label = labels[segments[0]];
+  if (!label) return [];
   return [{ label }];
 }
 

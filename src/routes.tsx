@@ -2,7 +2,6 @@ import type { RouteObject } from "react-router";
 
 import { RootLayout } from "./components/RootLayout";
 import AboutPage from "./pages/About";
-import ContactPage from "./pages/Contact";
 import ExperiencePage from "./pages/Experience";
 import HomePage from "./pages/Home";
 import NotFoundPage from "./pages/NotFound";
@@ -26,7 +25,6 @@ export const routes: RouteObject[] = [
       },
       { path: "experience", element: <ExperiencePage /> },
       { path: "about", element: <AboutPage /> },
-      { path: "contact", element: <ContactPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
