@@ -19,8 +19,8 @@ export type Shortcut = {
 const universal: Shortcut[] = [{ id: "help", keys: ["?"], label: "keys", layer: 0 }];
 
 const projects: Shortcut[] = [
-  { id: "up", keys: ["↑", "k"], label: "up", layer: 0 },
-  { id: "down", keys: ["↓", "j"], label: "down", layer: 0 },
+  { id: "up", keys: ["k"], label: "up", layer: 0 },
+  { id: "down", keys: ["j"], label: "down", layer: 0 },
   { id: "filter", keys: ["/"], label: "filter", layer: 1 },
   { id: "prev", keys: ["["], label: "previous project", layer: 2 },
   { id: "next", keys: ["]"], label: "next project", layer: 2 },
