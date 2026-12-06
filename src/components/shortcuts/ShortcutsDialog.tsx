@@ -2,8 +2,9 @@ import { forwardRef } from "react";
 import { useLocation } from "react-router";
 
 import { nativeShortcuts, shortcutsFor } from "../shortcuts/registry";
+import { Titlebar } from "../ui/Titlebar";
 
-/** Native dialog element: focus trapping and Esc come from the platform. */
+/** Native dialog: focus trap and Esc come from the platform. Chrome is a window. */
 export const ShortcutsDialog = forwardRef<HTMLDialogElement>(function ShortcutsDialog(_, ref) {
   const { pathname } = useLocation();
   const shortcuts = shortcutsFor(pathname);
@@ -12,45 +13,47 @@ export const ShortcutsDialog = forwardRef<HTMLDialogElement>(function ShortcutsD
     <dialog
       ref={ref}
       aria-labelledby="shortcuts-title"
-      className="w-[min(28rem,92vw)] border border-base-300 bg-base-200 p-0 text-base-content backdrop:bg-black/60"
+      className="window w-[min(28rem,92vw)] p-0 backdrop:bg-black/50"
     >
-      <div className="flex items-center justify-between border-b border-base-300 px-4 py-2">
-        <h2
-          id="shortcuts-title"
-          className="font-mono text-sm font-bold uppercase tracking-wide"
-        >
-          Keyboard shortcuts
-        </h2>
-        <form method="dialog">
-          <button
-            type="submit"
-            className="font-mono text-xs uppercase tracking-wide hover:text-accent"
-          >
-            Close
-          </button>
-        </form>
-      </div>
+      <form method="dialog">
+        <Titlebar
+          title="Keyboard shortcuts"
+          titleId="shortcuts-title"
+          titleAs="h2"
+          closeSubmit
+        />
+      </form>
 
-      <dl className="divide-y divide-base-300">
-        {nativeShortcuts.map((shortcut) => (
-          <div key={shortcut.keys} className="flex items-baseline gap-4 px-4 py-2">
-            <dt className="w-36 shrink-0 font-mono text-xs">{shortcut.keys}</dt>
-            <dd className="text-sm text-base-content/80">{shortcut.label}</dd>
-          </div>
-        ))}
-        {shortcuts.map((shortcut) => (
-          <div key={shortcut.id} className="flex items-baseline gap-4 px-4 py-2">
-            <dt className="w-36 shrink-0 font-mono text-xs">
-              {shortcut.keys.map((key) => (
-                <kbd key={key} className="kbd mr-1">
-                  {key}
-                </kbd>
-              ))}
-            </dt>
-            <dd className="text-sm text-base-content/80">{shortcut.label}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="window-body p-0">
+        <dl>
+          {nativeShortcuts.map((shortcut) => (
+            <div key={shortcut.keys} className="flex items-baseline gap-4 border-b border-current/20 px-3 py-2">
+              <dt className="w-36 shrink-0 text-xs">{shortcut.keys}</dt>
+              <dd className="text-sm opacity-65">{shortcut.label}</dd>
+            </div>
+          ))}
+          {shortcuts.map((shortcut) => (
+            <div key={shortcut.id} className="flex items-baseline gap-4 border-b border-current/20 px-3 py-2 last:border-b-0">
+              <dt className="w-36 shrink-0 text-xs">
+                {shortcut.keys.map((key) => (
+                  <kbd key={key} className="keycap mr-1">
+                    {key}
+                  </kbd>
+                ))}
+              </dt>
+              <dd className="text-sm opacity-65">{shortcut.label}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="flex justify-end gap-2 border-t border-current px-3 py-3">
+          <form method="dialog">
+            <button type="submit" className="bevel bevel-default">
+              Close
+            </button>
+          </form>
+        </div>
+      </div>
     </dialog>
   );
 });
