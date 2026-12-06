@@ -50,8 +50,6 @@ export function ProjectList({ activeSlug }: ProjectListProps) {
   }
 
   function stepProject(direction: 1 | -1) {
-    // Read the live URL rather than a closure value, so this stays correct
-    // even if a key is pressed before the next render commits.
     const current = window.location.pathname.match(/^\/projects\/([^/]+)/)?.[1];
     const index = projects.findIndex((project) => project.slug === current);
     const start = index === -1 ? (direction === 1 ? -1 : 0) : index;
@@ -77,26 +75,30 @@ export function ProjectList({ activeSlug }: ProjectListProps) {
   return (
     <Pane
       title="Projects"
+      titleAs="h1"
+      variant="list"
       actions={
-        <span className="font-mono text-xs text-base-content/80">
+        <span className="tabular-nums">
           {visible.length}/{projects.length}
         </span>
       }
+      flush
     >
-      <label className="block">
-        <span className="sr-only">Filter projects</span>
-        <input
-          ref={inputRef}
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Filter by name or tech"
-          className="w-full border border-base-300 bg-base-100 px-2 py-1 font-mono text-sm placeholder:text-base-content/70"
-        />
-      </label>
+      <div className="details-bar">
+        <label className="block">
+          <span className="sr-only">Filter projects</span>
+          <input
+            ref={inputRef}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search"
+            className="field px-2 py-1 text-sm"
+          />
+        </label>
+        <FilterChips items={chips} active={tech} onChange={setTech} />
+      </div>
 
-      <FilterChips items={chips} active={tech} onChange={setTech} />
-
-      <ul ref={listRef} className="-mx-4 -mb-4 mt-3 border-t border-base-300">
+      <ul ref={listRef}>
         {visible.map((project) => {
           const isActive = project.slug === activeSlug;
           return (
@@ -105,20 +107,19 @@ export function ProjectList({ activeSlug }: ProjectListProps) {
                 to={`/projects/${project.slug}`}
                 data-project-row
                 aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-[var(--row-height)] items-center gap-2 border-b border-base-300 px-4 py-2 font-mono text-sm last:border-b-0 hover:bg-base-300/40 active:bg-base-300 ${
-                  isActive ? "bg-base-300 text-accent" : ""
+                className={`flex min-h-[var(--row-height)] items-center px-3 text-sm last:border-b-0 ${
+                  isActive ? "bg-base-100 text-base-content" : "hover-row"
                 }`}
               >
-                <span aria-hidden="true" className="shrink-0 text-base-content/40">
-                  {isActive ? ">" : "\u00a0"}
-                </span>
                 <span className="truncate">{project.name}</span>
               </Link>
             </li>
           );
         })}
         {visible.length === 0 ? (
-          <li className="px-4 py-3 text-sm text-base-content/80">No projects match.</li>
+          <li className="px-3 py-2 text-sm opacity-65">
+            No projects match &quot;{query}&quot;.
+          </li>
         ) : null}
       </ul>
     </Pane>

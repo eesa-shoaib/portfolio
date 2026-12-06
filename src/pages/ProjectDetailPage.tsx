@@ -10,9 +10,9 @@ export default function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <Pane title="Not found">
+      <Pane title="Not found" titleAs="h1">
         <p className="text-sm">That project does not exist.</p>
-        <Link to="/projects" className="mt-3 inline-block font-mono text-xs uppercase tracking-wide hover:text-accent">
+        <Link to="/projects" className="bevel mt-3">
           Back to projects
         </Link>
       </Pane>

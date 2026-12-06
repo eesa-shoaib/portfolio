@@ -4,31 +4,39 @@ type FilterChipsProps = {
   onChange: (value: string | null) => void;
 };
 
-function chipClass(isActive: boolean) {
-  return `border px-2 py-0.5 font-mono text-xs uppercase tracking-wide transition-colors active:bg-base-300 ${
-    isActive
-      ? "border-accent text-accent"
-      : "border-base-300 text-base-content/80 hover:border-base-content/40 hover:text-base-content"
-  }`;
-}
-
 export function FilterChips({ items, active, onChange }: FilterChipsProps) {
   return (
-    <div className="mt-2 flex flex-wrap gap-1.5">
-      <button type="button" aria-pressed={active === null} onClick={() => onChange(null)} className={chipClass(active === null)}>
-        All
-      </button>
+    <div className="mt-1.5 flex flex-wrap items-center gap-1">
+      <Chip label="All" active={active === null} onClick={() => onChange(null)} />
       {items.map((item) => (
-        <button
+        <Chip
           key={item}
-          type="button"
-          aria-pressed={active === item}
+          label={item}
+          active={active === item}
           onClick={() => onChange(active === item ? null : item)}
-          className={chipClass(active === item)}
-        >
-          {item}
-        </button>
+        />
       ))}
     </div>
+  );
+}
+
+function Chip({
+  label,
+  active,
+  onClick,
+}: {
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`bevel min-w-0 px-2 text-sm ${active ? "bevel-default" : ""}`}
+    >
+      {label}
+    </button>
   );
 }
