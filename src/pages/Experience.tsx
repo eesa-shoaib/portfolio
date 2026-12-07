@@ -1,79 +1,71 @@
-import { DataRow } from "../components/ui/DataRow";
-import { Disclosure } from "../components/ui/Disclosure";
-import { StatusDot } from "../components/ui/StatusDot";
-import { education, isPresent, work, type Role } from "../lib/content";
+import { Pane } from "../components/ui/Pane";
+import { education, work, type Role } from "../lib/content";
 import { formatRange } from "../lib/format";
 
-function RoleMeta({ role }: { role: Role }) {
+function RoleCard({
+  role,
+  titleAs,
+  index,
+}: {
+  role: Role;
+  titleAs: "h2" | "h3";
+  index: number;
+}) {
   return (
-    <div className="grid w-full gap-1 sm:grid-cols-[9rem_1fr_auto] sm:items-baseline sm:gap-4">
-      <span className="font-mono text-xs text-base-content/80">
-        {formatRange(role.start, role.end)}
+    <li className="career-item">
+      <span className="career-index" aria-hidden="true">
+        {String(index).padStart(2, "0")}
       </span>
-      <span>
-        <span className="font-semibold">{role.title}</span>
-        <span className="text-base-content/80"> · {role.org}</span>
-        <span className="text-base-content/80"> · {role.place}</span>
-      </span>
-      {isPresent(role) ? <StatusDot label="Present" /> : null}
-    </div>
-  );
-}
-
-function RoleRow({ role }: { role: Role }) {
-  if (role.bullets.length === 0) {
-    return (
-      <DataRow>
-        <RoleMeta role={role} />
-      </DataRow>
-    );
-  }
-
-  return (
-    <Disclosure summary={<RoleMeta role={role} />}>
-      <ul className="space-y-2 text-sm">
-        {role.bullets.map((bullet) => (
-          <li key={bullet} className="flex gap-2">
-            <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 bg-primary" />
-            <span className="max-w-[68ch]">{bullet}</span>
-          </li>
-        ))}
-      </ul>
-    </Disclosure>
+      <Pane title={role.title} titleAs={titleAs} className="window-wrap">
+        <p className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs uppercase tracking-wide opacity-65">
+          <span>
+            {role.org} · {role.place}
+          </span>
+          <span className="shrink-0">{formatRange(role.start, role.end)}</span>
+        </p>
+        {role.bullets.length > 0 ? (
+          <ul className="ascii-list mt-3 space-y-1.5 text-sm">
+            {role.bullets.map((bullet) => (
+              <li key={bullet} className="max-w-[68ch] leading-relaxed">
+                {bullet}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </Pane>
+    </li>
   );
 }
 
 export default function ExperiencePage() {
   return (
-    <div className="space-y-6">
-      <h1 className="font-mono text-2xl font-bold uppercase">Experience</h1>
-
-      <section aria-labelledby="work-title">
-        <h2
-          id="work-title"
-          className="font-mono text-sm font-bold uppercase tracking-wide text-base-content/80"
+    <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-8">
+      <section aria-labelledby="work-heading" className="min-w-0">
+        <h1
+          id="work-heading"
+          className="mb-3 font-[family-name:var(--font-chicago)] text-xl"
         >
           Work
-        </h2>
-        <div className="mt-3 border border-base-300 bg-base-200">
-          {work.map((role) => (
-            <RoleRow key={role.id} role={role} />
+        </h1>
+        <ol className="career">
+          {work.map((role, index) => (
+            <RoleCard key={role.id} role={role} titleAs="h2" index={index + 1} />
           ))}
-        </div>
+        </ol>
       </section>
 
-      <section aria-labelledby="education-title">
+      <section aria-labelledby="education-heading" className="min-w-0">
         <h2
-          id="education-title"
-          className="font-mono text-sm font-bold uppercase tracking-wide text-base-content/80"
+          id="education-heading"
+          className="mb-3 font-[family-name:var(--font-chicago)] text-xl"
         >
           Education
         </h2>
-        <div className="mt-3 border border-base-300 bg-base-200">
-          {education.map((role) => (
-            <RoleRow key={role.id} role={role} />
+        <ol className="career">
+          {education.map((role, index) => (
+            <RoleCard key={role.id} role={role} titleAs="h3" index={index + 1} />
           ))}
-        </div>
+        </ol>
       </section>
     </div>
   );
