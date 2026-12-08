@@ -8,6 +8,7 @@ import { useHotkeys } from "../shortcuts/useHotkeys";
 import { Breadcrumb } from "./Breadcrumb";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { Toasters } from "./Toasters";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -35,6 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative z-0 flex min-h-dvh flex-col">
+      <Toasters />
       <div className="relative z-10 flex min-h-dvh flex-col">
         <a
           href="#main"
