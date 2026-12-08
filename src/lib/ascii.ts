@@ -1,7 +1,4 @@
-/** ASCII art used in place of icons. */
+/** ASCII mark used beside a link that continues. */
 export const ascii = {
   next: "[>>]",
-  prev: "[<<]",
-  here: "[::]",
-  item: "[+]",
 } as const;
