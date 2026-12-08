@@ -2,11 +2,11 @@ import { Link, useParams } from "react-router";
 
 import { ProjectDetail } from "../components/projects/ProjectDetail";
 import { Pane } from "../components/ui/Pane";
-import { getProject } from "../lib/content";
+import { getProject, projects } from "../lib/content";
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
-  const project = slug ? getProject(slug) : undefined;
+  const project = slug ? getProject(slug) : projects[0];
 
   if (!project) {
     return (

@@ -29,7 +29,7 @@ export function usePageMeta() {
 
   useEffect(() => {
     const meta = routeMeta(pathname);
-    const url = `${SITE_URL}${meta.path}`;
+    const url = `${SITE_URL}${meta.canonical ?? meta.path}`;
 
     document.title = meta.title;
     upsertMeta("name", "description", meta.description);
