@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 import { getProjectNeighbours, type Project } from "../../lib/content";
 import { Pane } from "../ui/Pane";
-import { Tag } from "../ui/Tag";
+import { SocialIcon } from "../ui/SocialIcon";
 
 type ProjectDetailProps = {
   project: Project;
@@ -13,16 +13,21 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
   return (
     <Pane title={project.name} titleAs="h1">
-      <p className="text-xs uppercase tracking-wide opacity-65">{project.kind}</p>
-      <p className="mt-2 max-w-[68ch] leading-relaxed">{project.summary}</p>
-
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {project.stack.map((name) => (
-          <Tag key={name}>{name}</Tag>
-        ))}
+      <div className="flex items-center justify-between gap-4">
+        <p className="min-w-0 text-[1.2rem] leading-snug">{project.stack.join(" · ")}</p>
+        <a
+          href={project.repo}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.name} on GitHub`}
+          className="bevel bevel-icon shrink-0"
+        >
+          <SocialIcon name="github" />
+        </a>
       </div>
+      <p className="mt-3 max-w-[68ch] leading-relaxed">{project.summary}</p>
 
-      <ul className="ascii-list mt-4 space-y-2 text-sm">
+      <ul className="bullet-list mt-4 space-y-2">
         {project.highlights.map((highlight) => (
           <li key={highlight} className="max-w-[68ch] leading-relaxed">
             {highlight}
@@ -30,30 +35,28 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         ))}
       </ul>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <a href={project.repo} target="_blank" rel="noreferrer" className="bevel">
-          Repository
-        </a>
-        {project.live ? (
+      {project.live ? (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           <a href={project.live} target="_blank" rel="noreferrer" className="bevel">
             Live
           </a>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       <nav
         aria-label="Project navigation"
-        className="mt-4 flex items-center justify-between border-t border-current/20 pt-3"
+        className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-current/20 pt-3"
       >
         {previous ? (
           <Link
             to={`/projects/${previous.slug}`}
-            className="bevel"
+            className="bevel max-w-full whitespace-normal"
             aria-label={`Previous project: ${previous.name}`}
           >
-            <span className="ascii" aria-hidden="true">
-              {"<<"}
+            <span aria-hidden="true" className="mr-1">
+              {"<"}
             </span>
+            {previous.name}
           </Link>
         ) : (
           <span />
@@ -61,11 +64,12 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         {next ? (
           <Link
             to={`/projects/${next.slug}`}
-            className="bevel"
+            className="bevel max-w-full whitespace-normal"
             aria-label={`Next project: ${next.name}`}
           >
-            <span className="ascii" aria-hidden="true">
-              {">>"}
+            {next.name}
+            <span aria-hidden="true" className="ml-1">
+              {">"}
             </span>
           </Link>
         ) : (
