@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { NavLink } from "react-router";
 
+import { ascii } from "../../lib/ascii";
 import { profile } from "../../lib/content";
 import { Titlebar } from "../ui/Titlebar";
 import { navLinks } from "./nav";
@@ -55,7 +56,11 @@ export function MobileMenu() {
                   to={link.to}
                   end={link.to === "/"}
                   onClick={closeMenu}
-                  className="menu-row flex min-h-11 items-center px-3 text-lg"
+                  className={({ isActive }) =>
+                    `flex min-h-11 items-center px-3 text-sm ${
+                      isActive ? "bg-base-100 text-base-content" : "hover-row"
+                    }`
+                  }
                 >
                   {link.label}
                 </NavLink>
@@ -63,8 +68,13 @@ export function MobileMenu() {
             ))}
           </ul>
 
-          <div className="label meta border-t border-current px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
-            {profile.location}
+          <div className="flex flex-wrap items-center gap-2 border-t border-current px-3 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-xs uppercase tracking-wide opacity-65">
+            <span className="flex items-center gap-1">
+              <span aria-hidden="true" className="ascii opacity-55">
+                {ascii.here}
+              </span>
+              {profile.location}
+            </span>
           </div>
         </nav>
       </dialog>

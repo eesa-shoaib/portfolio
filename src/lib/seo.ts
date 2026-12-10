@@ -5,20 +5,16 @@ export const SITE_NAME = profile.name;
 /** Change this when the production domain is set. */
 export const SITE_URL = "https://eesa-shoaib.vercel.app";
 
-const defaultDescription = profile.lead;
+const defaultDescription = profile.summary;
 
 export type Meta = {
   path: string;
   title: string;
   description: string;
-  /** Public URL when it should differ from the route, such as /projects aliasing the first project. */
-  canonical?: string;
 };
 
 export function pageTitle(page?: string) {
-  return page
-    ? `${page} · ${SITE_NAME}`
-    : `${SITE_NAME} — Computer Science student, backend and mobile developer`;
+  return page ? `${page} · ${SITE_NAME}` : `${SITE_NAME} — Portfolio`;
 }
 
 export function projectSlugs() {
@@ -42,22 +38,12 @@ export function routeMeta(pathname: string): Meta {
   switch (path) {
     case "/":
       return { path, title: pageTitle(), description: defaultDescription };
-    case "/projects": {
-      const first = projects[0];
-      if (!first) {
-        return {
-          path,
-          title: pageTitle("Projects"),
-          description: `Selected software projects by ${SITE_NAME}.`,
-        };
-      }
+    case "/projects":
       return {
         path,
-        canonical: `/projects/${first.slug}`,
-        title: pageTitle(first.name),
-        description: `${first.summary} ${first.kind}. Built with ${first.stack.join(", ")}.`,
+        title: pageTitle("Projects"),
+        description: `Selected software projects by ${SITE_NAME}: ${projects.length} apps and systems across Go, Flutter, C++, and the web.`,
       };
-    }
     case "/experience":
       return {
         path,
@@ -68,7 +54,7 @@ export function routeMeta(pathname: string): Meta {
       return {
         path,
         title: pageTitle("About"),
-        description: profile.lookingFor,
+        description: `About ${SITE_NAME}: background, skills, and education.`,
       };
     default:
       return { path, title: pageTitle("Not found"), description: "Page not found." };

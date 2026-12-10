@@ -3,7 +3,6 @@ import { useLocation } from "react-router";
 
 import { contactLinks } from "../../lib/content";
 import { shortcutsFor } from "../shortcuts/registry";
-import { SocialIcon } from "../ui/SocialIcon";
 
 type FooterProps = {
   onShowHelp: () => void;
@@ -19,7 +18,7 @@ export function Footer({ onShowHelp }: FooterProps) {
   );
 
   return (
-    <footer className="sticky bottom-0 z-30 border-t border-base-100 text-base-100">
+    <footer className="sticky bottom-0 z-30 border-t border-base-100 bg-base-content text-base-100">
       <div className="shell flex flex-wrap items-center gap-x-1 gap-y-1 py-1">
         <nav aria-label="Links" className="flex flex-wrap items-stretch">
           {socialLinks.map((link) => (
@@ -27,9 +26,8 @@ export function Footer({ onShowHelp }: FooterProps) {
               key={link.id}
               href={link.href}
               {...(link.href?.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="menu-title flex min-h-12 items-center gap-1.5 px-2 md:min-h-8 md:px-3"
+              className="menu-title flex min-h-12 items-center px-2 md:min-h-8 md:px-3"
             >
-              <SocialIcon name={link.id as "email" | "github" | "linkedin"} />
               {link.label}
             </a>
           ))}

@@ -25,17 +25,3 @@ export function formatMonth(value: string) {
 export function formatRange(start: string, end: string | null) {
   return `${formatMonth(start)} – ${end ? formatMonth(end) : "Present"}`;
 }
-
-/** ("2026-07", "2026-08") -> "Jul–Aug 2026". Same year drops the repeated year. */
-export function formatTenure(start: string, end: string | null) {
-  const [startYear, startMonth] = start.split("-");
-  const startName = MONTHS[Number(startMonth) - 1];
-  if (!startName) return formatRange(start, end);
-  if (!end) return `${startName} ${startYear}–Present`;
-
-  const [endYear, endMonth] = end.split("-");
-  const endName = MONTHS[Number(endMonth) - 1];
-  if (!endName) return formatRange(start, end);
-  if (startYear === endYear) return `${startName}–${endName} ${startYear}`;
-  return `${startName} ${startYear}–${endName} ${endYear}`;
-}

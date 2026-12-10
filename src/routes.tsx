@@ -6,6 +6,7 @@ import ExperiencePage from "./pages/Experience";
 import HomePage from "./pages/Home";
 import NotFoundPage from "./pages/NotFound";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
+import ProjectsPage from "./pages/Projects";
 import ProjectsLayout from "./pages/ProjectsLayout";
 
 export const routes: RouteObject[] = [
@@ -18,7 +19,7 @@ export const routes: RouteObject[] = [
         path: "projects",
         element: <ProjectsLayout />,
         children: [
-          { index: true, element: <ProjectDetailPage /> },
+          { index: true, element: <ProjectsPage /> },
           { path: ":slug", element: <ProjectDetailPage /> },
         ],
       },

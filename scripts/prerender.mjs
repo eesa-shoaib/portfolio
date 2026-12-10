@@ -18,7 +18,7 @@ function escapeHtml(value) {
 }
 
 function headFor(meta) {
-  const url = `${SITE_URL}${meta.canonical ?? meta.path}`;
+  const url = `${SITE_URL}${meta.path}`;
   const title = escapeHtml(meta.title);
   const description = escapeHtml(meta.description);
   return [
