@@ -1,5 +1,15 @@
 import type { ElementType, ReactNode } from "react";
 
+function Brick({ children }: { children?: ReactNode }) {
+  return (
+    <div className="titlebar-brick">
+      {children}
+      <span className="titlebar-iso-side" aria-hidden="true" />
+      <span className="titlebar-iso-bottom" aria-hidden="true" />
+    </div>
+  );
+}
+
 type TitlebarProps = {
   title?: ReactNode;
   titleId?: string;
@@ -25,22 +35,26 @@ export function Titlebar({
 }: TitlebarProps) {
   const Heading = (titleAs ?? "span") as ElementType;
 
+  const close = onClose || closeSubmit ? (
+    <button
+      type={closeSubmit ? "submit" : "button"}
+      className="close-box"
+      onClick={closeSubmit ? undefined : onClose}
+      aria-label={closeLabel}
+    />
+  ) : null;
+
   return (
     <div className="titlebar">
-      {onClose || closeSubmit ? (
-        <button
-          type={closeSubmit ? "submit" : "button"}
-          className="close-box"
-          onClick={closeSubmit ? undefined : onClose}
-          aria-label={closeLabel}
-        />
-      ) : null}
+      <Brick>{close}</Brick>
       {title ? (
         <Heading id={titleId} className="titlebar-name">
           {title}
         </Heading>
-      ) : null}
-      {actions ? <div className="titlebar-actions">{actions}</div> : null}
+      ) : (
+        <span className="titlebar-name" />
+      )}
+      <Brick>{actions ? <div className="titlebar-actions">{actions}</div> : null}</Brick>
     </div>
   );
 }
