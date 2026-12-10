@@ -1,11 +1,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useLocation } from "react-router";
 
-import { crumbsFor } from "../../lib/nav";
 import { usePageMeta } from "../../lib/usePageMeta";
 import { ShortcutsDialog } from "../shortcuts/ShortcutsDialog";
 import { useHotkeys } from "../shortcuts/useHotkeys";
-import { Breadcrumb } from "./Breadcrumb";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { Starfield } from "./Starfield";
@@ -51,7 +49,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           id="main"
           className="shell flex flex-1 flex-col space-y-4 pt-1.5 pb-16 md:space-y-5 md:pt-1.5 md:pb-20"
         >
-          <Breadcrumb items={crumbsFor(pathname)} />
           {children}
         </main>
 
