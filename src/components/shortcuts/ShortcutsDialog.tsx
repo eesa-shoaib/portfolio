@@ -17,7 +17,7 @@ export const ShortcutsDialog = forwardRef<HTMLDialogElement>(function ShortcutsD
     >
       <form method="dialog">
         <Titlebar
-          title="Keyboard shortcuts"
+          title="About this site"
           titleId="shortcuts-title"
           titleAs="h2"
           closeSubmit
@@ -25,11 +25,16 @@ export const ShortcutsDialog = forwardRef<HTMLDialogElement>(function ShortcutsD
       </form>
 
       <div className="window-body p-0">
+        <p className="max-w-[68ch] px-3 py-3 leading-relaxed">
+          This is a portfolio of projects, internships, and a CV. The menu bar is how you move
+          around, and the inverted title is the page you are on. Email, GitHub, and LinkedIn
+          are in the footer. The keys below are optional.
+        </p>
         <dl>
           {nativeShortcuts.map((shortcut) => (
             <div key={shortcut.keys} className="flex items-baseline gap-4 border-b border-current/20 px-3 py-2">
               <dt className="w-36 shrink-0 text-xs">{shortcut.keys}</dt>
-              <dd className="text-sm opacity-65">{shortcut.label}</dd>
+              <dd className="text-sm">{shortcut.label}</dd>
             </div>
           ))}
           {shortcuts.map((shortcut) => (
@@ -41,7 +46,7 @@ export const ShortcutsDialog = forwardRef<HTMLDialogElement>(function ShortcutsD
                   </kbd>
                 ))}
               </dt>
-              <dd className="text-sm opacity-65">{shortcut.label}</dd>
+              <dd className="text-sm">{shortcut.label}</dd>
             </div>
           ))}
         </dl>

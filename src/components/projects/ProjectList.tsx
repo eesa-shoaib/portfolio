@@ -75,49 +75,52 @@ export function ProjectList({ activeSlug }: ProjectListProps) {
   return (
     <Pane
       title="Projects"
-      titleAs="h1"
+      titleAs="h2"
       variant="list"
-      actions={
-        <span className="tabular-nums">
-          {visible.length}/{projects.length}
-        </span>
-      }
       flush
     >
       <div className="details-bar">
-        <label className="block">
-          <span className="sr-only">Filter projects</span>
-          <input
-            ref={inputRef}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search"
-            className="field px-2 py-1 text-sm"
-          />
-        </label>
+        <div className="flex items-center gap-3">
+          <label className="min-w-0 flex-1">
+            <span className="sr-only">Filter projects</span>
+            <input
+              ref={inputRef}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search"
+              className="field px-2 py-1"
+            />
+          </label>
+          <p className="shrink-0 text-[1.05rem] leading-none tabular-nums">
+            {visible.length}/{projects.length}
+          </p>
+        </div>
         <FilterChips items={chips} active={tech} onChange={setTech} />
       </div>
 
-      <ul ref={listRef}>
+      <ul ref={listRef} className="px-2 py-1">
         {visible.map((project) => {
           const isActive = project.slug === activeSlug;
           return (
-            <li key={project.slug}>
+            <li key={project.slug} className="border-b border-base-100 last:border-b-0">
               <Link
                 to={`/projects/${project.slug}`}
                 data-project-row
                 aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-[var(--row-height)] items-center px-3 text-sm last:border-b-0 ${
+                className={`block px-3 py-2 ${
                   isActive ? "bg-base-100 text-base-content" : "hover-row"
                 }`}
               >
-                <span className="truncate">{project.name}</span>
+                <span className="block font-[family-name:var(--font-chicago)] text-xl leading-none">
+                  {project.name}
+                </span>
+                <span className="mt-1 block leading-snug">{project.summary}</span>
               </Link>
             </li>
           );
         })}
         {visible.length === 0 ? (
-          <li className="px-3 py-2 text-sm opacity-65">
+          <li className="meta px-3 py-2 text-sm">
             No projects match &quot;{query}&quot;.
           </li>
         ) : null}
